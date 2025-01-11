@@ -84,3 +84,26 @@ Add your own filters and provide threads:
 snipgenie -r reference.fa -i data_files -t 8 -o results` \
  -f 'QUAL>=40 && INFO/DP>=20 && MQ>40'
 ```
+
+## Aligners
+
+You can use any one of the following aligners: bwa, subread, bowtie or minimap2. These should be present on your system, unless using the Windows version. Note that for oxford nanopore reads you should use minimap2 and specify the platform as 'ont'.
+
+## Mask file
+
+You can selectively mask snp sites such as those contained in transposons or repetitive regions from being included in the output. You need to provide a bed file with the following columns: chromosome name, start and end coordinates of the regions. There is currently a built-in mask file used for M.bovis and of you select this genome as reference using the --species option it will be used automatically.
+
+```
+LT708304.1 	 105359 	 106751
+LT708304.1 	 131419 	 132910
+LT708304.1 	 149570 	 151187
+LT708304.1 	 306201 	 307872
+```
+
+## Proximity filter
+
+By default a filter is run that excludes any variant positions within a given distance of each other. This is to prevent false positives resulting from alignment artifacts. The default value is 10. You can set the value using the -pf option. Use 0 to ignore the filter.
+
+## Variant calling method
+
+The older method was to split the genome into chunks and run `bcftools mpileup` for all samples together, then concatenate the result into one large bcf file. This file was then used for `bcftools call`. This method has been replaced by the more typical approach of running mpileup on individual files, running the calling, then merging the results with `bcftools merge`. In both cases filters are applied at the end. The reason for the change is that the old method was inflexible for very large numbers of samples because the entire mpileup has to be re-run when new samples are added. The old method is still available by specifying `-O` at the command line.
