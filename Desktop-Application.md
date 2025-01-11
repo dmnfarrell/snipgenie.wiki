@@ -2,7 +2,7 @@ This page describes the GUI layout and functionality.
 
 ## Layout
 
-<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/scr1.png width=600px>
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/scr1.png>
 
 ## Usage 
 
