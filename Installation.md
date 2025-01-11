@@ -43,4 +43,6 @@ If you want a tree to be built you should install RaXML, but it's optional:
 
 `sudo apt install raxml`
 
-The binaries are downloaded automatically in Windows.
+## Test it's working
+
+To test things are working you can run `snipgenie -T`. This will generate some artificial fastq files and run the workflow on them. The results will be saved in the current folder under 'test_run_results'.
