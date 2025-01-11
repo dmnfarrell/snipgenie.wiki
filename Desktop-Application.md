@@ -2,7 +2,7 @@ This page describes the GUI layout and functionality.
 
 ## Layout
 
-<img src=https://github.com/dmnfarrell/snipgenie/blob/master/doc/source/scr1.png width=600px>
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/scr1.png width=600px>
 
 ## Usage 
 
@@ -13,10 +13,13 @@ This page describes the GUI layout and functionality.
 * Once files are loaded you can being analysis. Prior to alignment you may want to check your files for contamination, though this can be done at a later stage to exclude samples causing problems (e.g. samples that have poor depth).
 * The first step is align the fastq files. This is accessed from the Workflow menu. You should select the files in the table to be aligned. Just select all rows to align everything.
 * After alignment you will see the table updated
+* Rows in the table can be selected to align, call or check properties of individual samples. Quality checks similar to fastqc (though more basic) can be performed on any sample. Samples can be removed or added at any time. 
+
+### Example
+
+Here is a screen grab of some of the basic workflow steps.
 
 <img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/workflow.gif>
-
-* Rows in the table can be selected to align, call or check properties of individual samples. Quality checks similar to fastqc (though more basic) can be performed on any sample. Samples can be removed or added at any time. 
 
 ## Plugins
 
