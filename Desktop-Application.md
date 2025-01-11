@@ -14,9 +14,7 @@ This page describes the GUI layout and functionality.
 * The first step is align the fastq files. This is accessed from the Workflow menu. You should select the files in the table to be aligned. Just select all rows to align everything.
 * After alignment you will see the table updated
 
-.. figure:: workflow.gif
-   :target: _images/workflow.gif
-   :class: with-shadow
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/workflow.gif>
 
 * Rows in the table can be selected to align, call or check properties of individual samples. Quality checks similar to fastqc (though more basic) can be performed on any sample. Samples can be removed or added at any time. 
 
@@ -33,21 +31,19 @@ Extra functionality is available with several plugins. The generally are present
 
 This is a view of the SNPs in a table for all samples and each position. This is loaded from the core.txt file in results that is the product of filtered SNPs. This is what is used to make the final phylogeny. Below is shown the table with positions in the columns and each row is a sample. You can transpose or flip the table too.
 
-.. image:: snp_table.png
-
-<img align="right" src=https://github.com/dmnfarrell/snipgenie/blob/master/doc/source/snp_table.png width=600px>
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/snp_table.png>
 
 ### SNP distance table
 
 This shows the distance matrix of samples derived from the core SNP alignment above. The samples can be sorted by their order in the phylogeny stored in the project.
 
-.. image:: snp_dist_table.png
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/snp_dist_table.png>
 
 ### VCF table
 
 This lets you view the content of vcf files that are the product of variant calls. Normally useful for debugging errors that might be occurring or checking on the depth and quality values for a position/site. By default the filtered SNPs vcf will be displayed but you can load other vcf/bcf files from the file system.
 
-.. image:: vcf_table.png
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/vcf_table.png>
 
 ### CSQ table
 
@@ -75,7 +71,7 @@ When you add references the top list will be updated, you can deselect if you do
 
 Results are displayed as a separate table in the plugin dialog. This will show the number of reads mapped to each reference. This gives a rough idea of the composition of our sample and whether it contains what we expect.
 
-.. image:: contam_check.png
+<img align="right" src=https://github.com/dmnfarrell/snipgenie/blob/master/img/snp_table.png>
 
 ## Create test data
 
