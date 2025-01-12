@@ -2,18 +2,22 @@ This page describes the GUI layout and functionality.
 
 ## Layout
 
+The application layout shown below contains the main sample table in the centre pane with dock panes containing other elements like the log window or plugins. These panes can be dragged to any side or undocked. The log window at the bottom here will show output from running processes including information when errors occur.
+
 <img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/scr1.png>
+<p>
 
 ## Usage 
 
-* The first step is to set an output folder for the results. Choose *Settings->Set Output Folder*. Note that if this folder already contains a set of results from a previous run of the command line tool the program will attempt to load the sample table.
-* Set a reference genome either by using a preset species or loading a fasta sequence you have previously identified as the one you wish to use. To load a preset use the Preset Genomes menu. The reference should currently be a single chromosome. Preset genomes have an annotation (genbank format) and sometimes a mask file (bed format) associated with them. However you can run without these.
-* Save the project somewhere. It will be saved a single file with a .snipgenie extension. This only saves the loaded tables and settings and not the output results.
+* The first step is to always set an **output folder** for the results. Choose *Settings->Set Output Folder*. Note that if this folder already contains a set of results from a previous run of the command line tool the program will load that sample table and use whatever output files are in that folder from the previous run. If you move the output folder that has to be re-loaded.
+* You must then set a **reference genome** either by using a preset species or loading a fasta sequence you have previously identified as the one you wish to use. To load a preset use the Preset Genomes menu. The reference should currently be a single chromosome. Preset genomes have an annotation (genbank format) and sometimes a mask file (bed format) associated with them. However you can run without these.
+* Save the project. It will be saved a single file with a .snipgenie extension. This saves the loaded tables and settings and some plugin results. Result files in the output folder aren't saved inside the project.
 * Load the fastq files you wish to analyse. These can be selected individually or and entire folder added. Use *File-> Add Folder* or *File->Add Fastq Files*. When the files are loaded the samples table will be updated to reflect the files and their assigned labels. See importing files.
-* Once files are loaded you can being analysis. Prior to alignment you may want to check your files for contamination, though this can be done at a later stage to exclude samples causing problems (e.g. samples that have poor depth).
-* The first step is align the fastq files. This is accessed from the Workflow menu. You should select the files in the table to be aligned. Just select all rows to align everything.
-* After alignment you will see the table updated
-* Rows in the table can be selected to align, call or check properties of individual samples. Quality checks similar to fastqc (though more basic) can be performed on any sample. Samples can be removed or added at any time. 
+* Once files are loaded you can begin analysis. Prior to alignment you may want to check your files for contamination, though this can be done at a later stage to exclude samples causing problems (e.g. samples that have poor depth).
+* Note that you can run the whole workflow in one go using **Workflow->Run Workflow**. The alignment and calling steps can also be done separately for convenience. The reason is that you might want to run just a few files initially if dealing with a large dataset. The first step is obviously to align the fastq files. You should select the files in the table to be aligned. Just select all rows to align everything.
+* After alignment you will see the table updated to reflect the bam files created.
+* Rows in the table can be selected at any time. If you right click on the table you will get some functions you can run on the selected rows. Quality checks similar to fastqc (though more basic) can be performed on any sample.
+* Removing samples - Samples can be removed or added at any time. When you do this the bam and variant calling files will also be removed. You will need to re-run variant calling to get a new merged vcf. Or just re-run the whole workflow again.
 
 ### Example
 
