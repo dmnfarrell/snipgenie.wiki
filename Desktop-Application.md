@@ -30,11 +30,17 @@ Here is a screen grab of some of the basic workflow steps.
 
 If you just want to try the program without your own data you make simulated data, run then load as a project. Use **Settings->Create Test Data**. This will take a few moments to generate the fastq files and then align and call.
 
-## Viewing SNP tables
+## Viewing results tables
+
+A number of the tabular outputs can be viewed inside the application when they are available.
 
 ### SNP table
 
-This is a view of the SNPs in a table for all samples and each position. This is loaded from the core.txt file in results that is the product of filtered SNPs. This is what is used to make the final phylogeny. Below is shown the table with positions in the columns and each row is a sample. You can transpose or flip the table too.
+This is a view of the SNPs in a table for all samples (rows) and at each position (columns). This is loaded from the core.txt file in results that is the product of filtered SNPs. This is what is used to make the final phylogeny. Below is shown the table with positions in the columns and each row is a sample. 
+
+#### Viewing alignments
+
+You can right click on any cell to view the alignments for that sample at the position of the snp (column). If there is a variant it will be visible as a letter present in every read where it differs from the reference. This is a fairly rudimentary text based view. For better graphical views you should use igv.
 
 <img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/snp_table.png>
 
@@ -52,7 +58,9 @@ This lets you view the content of vcf files that are the product of variant call
 
 ### CSQ table
 
-This is a table showing the contents of the csq.tsv file that is calculated as from the *consequence calling* step. This is only present if we have provided a genbank annotation file when running the variant calling. This shows the effects of each identified SNP in terms of their amino acid changes in the annotated proteins along the genome.
+This is a table showing the contents of the csq.tsv file that is calculated as from the *consequence calling* step. This file is only present if we have provided a genbank annotation file when running the variant calling. This shows the effects of each identified SNP in terms of their amino acid changes in the annotated proteins along the genome. SNPs in intergenic regions or non-coding genes won't show up here.
+
+<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/csq_table.png>
 
 ## View tree
 
@@ -60,32 +68,8 @@ A maximum likelihood tree built from the SNP alignment (with RAxML or fasttree i
 
 ## Simple plots from the table data
 
-Simple graphical (bar, scatter or histogram) plots can be made from numerical data in the table e.g. to plot percent coverage across samples. 
+Simple graphical (bar, scatter or histogram) plots can be made from numerical data in the table e.g. to plot percent coverage across samples.  The plots are made using the right hand toolbar that is present in some of the tables.
 
 ## Adding sample metadata
 
 You can merge sample meta data into the samples table from the **Settings->merge meta data**. This could be useful if you have another table that identifies the samples in some meaningful way and you want to combine this with the results. You can also use this information to colour the phylogenetic tree if you have made one. Or you can simply take the merged table and use it elsewhere.
-
-## Plugins
-
-Extra functionality is available with several plugins. The generally are presented in a sidebar next to the main table. Currently, there are plugins for the following:
-
-* contamination check of reads against known genomes can be performed per sample
-* species identification from reads using 16S databases
-* M. bovis spoligotype identification from reads 
-
-## Checking for contamination
-
-The program includes a plugin tool called Contamination Check for this purpose. It allows you to check for the presence of possible contaminants by aligning a subset of the reads against arbitrary genomes that you can select. A number of bacterial genomes are provided by default but you will often want to customise this. There are two ways to add a sequence:
-
-* Find the sequence you want, download it and add from the local file system using the 'Add Sequence' button.
-* You can download directly from NCBI using an accession number. To make it easier to find the sequence you want there is a link to the nucleotide search page accessible via the help menu. This will open the page inside the application in a browser tab.
-
-When you add references the top list will be updated, you can deselect if you don't want to include them in the search. By default the output is written to the 'contam' folder in your results folder. Use *Clean Files* to remove the temporary bam files if they are taking too much space. Once you have the references to check against, select the samples in the main table you want to check and click run in the plugin dialog.
-
-Results are displayed as a separate table in the plugin dialog. This will show the number of reads mapped to each reference. This gives a rough idea of the composition of our sample and whether it contains what we expect.
-
-<img src=https://github.com/dmnfarrell/snipgenie/blob/master/img/contam_check.png>
-
-## Species identification
-
